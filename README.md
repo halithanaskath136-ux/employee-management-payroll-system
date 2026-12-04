@@ -206,6 +206,23 @@ The main application modules were manually checked during local execution:
 - Enhanced reporting and export options.
 - Additional security and deployment features.
 
+## 📸 Project Screenshots
+
+### Dashboard
+![Dashboard](docs/screenshots/Screenshot%202026-12-04%20125731.png)
+
+### Employee Management
+![Employee Management](docs/screenshots/Screenshot%202026-12-04%20125749.png)
+
+### Attendance
+![Attendance](docs/screenshots/Screenshot%202026-12-04%20125811.png)
+
+### Payroll
+![Payroll](docs/screenshots/Screenshot%202026-12-04%20125829.png)
+
+### Reports
+![Reports](docs/screenshots/Screenshot%202026-12-04%20125847.png)
+
 ## Developer
 
 **V. Halitha Naskath**
@@ -216,5 +233,3 @@ B.Sc. Computer Science Student
 https://github.com/halithanaskath136-ux
 
 ---
-
-*Developed as a full-stack portfolio project to demonstrate practical knowledge of Python, Django, React, PostgreSQL and web application development.*
