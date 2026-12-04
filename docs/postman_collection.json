@@ -1,0 +1,557 @@
+{
+  "info": {
+    "name": "HR and Payroll API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Login (saves token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/auth/login/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "auth",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"<your seed password>\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('login ok', () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set('token', pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Who am I",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/auth/me/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "auth",
+            "me"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/dashboard/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "dashboard"
+          ]
+        }
+      }
+    },
+    {
+      "name": "List departments",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/departments/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "departments"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create department",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/departments/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "departments"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Legal\",\n  \"description\": \"Contracts and compliance\"\n}"
+        }
+      }
+    },
+    {
+      "name": "List employees (search+filter+page)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/employees/?search=priya&status=ACTIVE&page=1&page_size=5",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "employees"
+          ],
+          "query": [
+            {
+              "key": "search",
+              "value": "priya"
+            },
+            {
+              "key": "status",
+              "value": "ACTIVE"
+            },
+            {
+              "key": "page",
+              "value": "1"
+            },
+            {
+              "key": "page_size",
+              "value": "5"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create employee",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/employees/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "employees"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"new.hire\",\n  \"password\": \"<choose a strong password>\",\n  \"first_name\": \"New\",\n  \"last_name\": \"Hire\",\n  \"email\": \"new.hire@example.com\",\n  \"phone\": \"9840012345\",\n  \"date_of_birth\": \"1997-06-15\",\n  \"gender\": \"F\",\n  \"department\": 1,\n  \"designation\": \"Analyst\",\n  \"date_of_joining\": \"2026-11-01\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Record attendance",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/attendance/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "attendance"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employee\": 1,\n  \"date\": \"2026-11-27\",\n  \"status\": \"PRESENT\",\n  \"check_in\": \"09:05\",\n  \"check_out\": \"18:10\"\n}"
+        }
+      }
+    },
+    {
+      "name": "List attendance (filtered)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/attendance/?month=11&year=2026&status=ABSENT",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "attendance"
+          ],
+          "query": [
+            {
+              "key": "month",
+              "value": "11"
+            },
+            {
+              "key": "year",
+              "value": "2026"
+            },
+            {
+              "key": "status",
+              "value": "ABSENT"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Apply for leave (as employee)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/leaves/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "leaves"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"leave_type\": \"CASUAL\",\n  \"start_date\": \"2026-12-21\",\n  \"end_date\": \"2026-12-22\",\n  \"reason\": \"Family event\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Approve leave (admin)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/leaves/1/approve/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "leaves",
+            "1",
+            "approve"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"admin_comment\": \"Approved\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Create salary structure",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/salary-structures/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "salary-structures"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employee\": 1,\n  \"basic_salary\": \"50000\",\n  \"hra\": \"20000\",\n  \"conveyance_allowance\": \"1600\",\n  \"other_allowances\": \"2000\",\n  \"pf_percent\": \"12\",\n  \"tax_percent\": \"5\",\n  \"professional_tax\": \"200\",\n  \"other_deductions\": \"0\",\n  \"effective_from\": \"2026-04-01\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Process payroll",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/payroll/process/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "payroll",
+            "process"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"month\": 10,\n  \"year\": 2026\n}"
+        }
+      }
+    },
+    {
+      "name": "Mark payroll paid",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/payroll/1/mark-paid/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "payroll",
+            "1",
+            "mark-paid"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Download payslip PDF (use Send and Download)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/payroll/1/payslip/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "payroll",
+            "1",
+            "payslip"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create performance review",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/performance-reviews/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "performance-reviews"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"employee\": 1,\n  \"period_start\": \"2026-01-01\",\n  \"period_end\": \"2026-06-30\",\n  \"rating\": 4,\n  \"strengths\": \"Reliable\",\n  \"goals\": \"Lead a project\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Report: payroll by month",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/reports/payroll/?year=2026",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "reports",
+            "payroll"
+          ],
+          "query": [
+            {
+              "key": "year",
+              "value": "2026"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Report: attendance summary",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/reports/attendance/?month=11&year=2026",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "reports",
+            "attendance"
+          ],
+          "query": [
+            {
+              "key": "month",
+              "value": "11"
+            },
+            {
+              "key": "year",
+              "value": "2026"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Token {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/auth/logout/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "auth",
+            "logout"
+          ]
+        }
+      }
+    }
+  ]
+}
