@@ -206,22 +206,22 @@ The main application modules were manually checked during local execution:
 - Enhanced reporting and export options.
 - Additional security and deployment features.
 
-## 📸 Project Screenshots
+## Project Screenshots
 
-### Dashboard
-![Dashboard](docs/screenshots/Screenshot%202026-12-04%20125731.png)
+### 1. Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
 
-### Employee Management
-![Employee Management](docs/screenshots/Screenshot%202026-12-04%20125749.png)
+### 2. Employee Management
+![Employee Management](docs/screenshots/employees.png)
 
-### Attendance
-![Attendance](docs/screenshots/Screenshot%202026-12-04%20125811.png)
+### 3. Attendance Management
+![Attendance](docs/screenshots/attendance.png)
 
-### Payroll
-![Payroll](docs/screenshots/Screenshot%202026-12-04%20125829.png)
+### 4. Payroll Management
+![Payroll](docs/screenshots/payroll.png)
 
-### Reports
-![Reports](docs/screenshots/Screenshot%202026-12-04%20125847.png)
+### 5. Reports
+![Reports](docs/screenshots/reports.png)
 
 ## Developer
 
